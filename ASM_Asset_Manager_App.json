@@ -1,0 +1,1071 @@
+{
+  "$schema": "https://powerapps.microsoft.com/schema/powerapps-app-schema-v1.json",
+  "name": "ASM Asset Manager",
+  "displayName": "ASM Asset Manager",
+  "version": "1.0.0",
+  "description": "Asset management system for tracking employee assets, inventory, and support tickets",
+  "appType": "CanvasApp",
+  "orientation": "Landscape",
+  "publishType": "External",
+  "screens": [
+    {
+      "name": "HomeScreen",
+      "displayName": "Home Dashboard",
+      "order": 1,
+      "controls": [
+        {
+          "name": "HeaderContainer",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(255, 255, 255, 1)",
+            "X": 0,
+            "Y": 0,
+            "Width": "Parent.Width",
+            "Height": 80,
+            "Padding": "20,20,20,20"
+          },
+          "children": [
+            {
+              "name": "LogoText",
+              "type": "Label",
+              "properties": {
+                "Text": "\"A\"",
+                "FontSize": 24,
+                "FontWeight": "Bold",
+                "Color": "RGBA(255, 255, 255, 1)",
+                "Fill": "RGBA(107, 76, 126, 1)",
+                "BorderRadius": 8,
+                "Width": 50,
+                "Height": 50,
+                "Align": "Center",
+                "VerticalAlign": "Center",
+                "X": 0,
+                "Y": 15
+              }
+            },
+            {
+              "name": "AppTitle",
+              "type": "Label",
+              "properties": {
+                "Text": "\"ASM Asset Manager\"",
+                "FontSize": 20,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 70,
+                "Y": 15,
+                "Width": 300,
+                "Height": 50
+              }
+            },
+            {
+              "name": "EditProfileBtn",
+              "type": "Button",
+              "properties": {
+                "Text": "\"✏ Edit Profile\"",
+                "Fill": "RGBA(255, 255, 255, 1)",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "BorderColor": "RGBA(224, 224, 224, 1)",
+                "BorderThickness": 1,
+                "X": "Parent.Width - 280",
+                "Y": 18,
+                "Width": 120,
+                "Height": 44,
+                "BorderRadius": 4
+              }
+            },
+            {
+              "name": "AssignAssetBtn",
+              "type": "Button",
+              "properties": {
+                "Text": "\"+ Assign Asset\"",
+                "Fill": "RGBA(107, 76, 126, 1)",
+                "Color": "RGBA(255, 255, 255, 1)",
+                "X": "Parent.Width - 150",
+                "Y": 18,
+                "Width": 130,
+                "Height": 44,
+                "BorderRadius": 4
+              }
+            },
+            {
+              "name": "ProfilePic",
+              "type": "Image",
+              "properties": {
+                "Image": "\"\"",
+                "Width": 50,
+                "Height": 50,
+                "BorderRadius": 25,
+                "X": "Parent.Width - 80",
+                "Y": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EmployeeDirectoryScreen",
+      "displayName": "Employee Directory",
+      "order": 2,
+      "controls": [
+        {
+          "name": "SideNavigation",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(107, 76, 126, 1)",
+            "Width": 247,
+            "Height": "Parent.Height",
+            "X": 0,
+            "Y": 0,
+            "Padding": "0,0,0,0"
+          },
+          "children": [
+            {
+              "name": "MainMenuLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"MAIN MENU\"",
+                "FontSize": 11,
+                "FontWeight": "Bold",
+                "Color": "RGBA(168, 155, 176, 1)",
+                "Y": 20,
+                "X": 20,
+                "Width": 200,
+                "Height": 20
+              }
+            },
+            {
+              "name": "HomeDashboardItem",
+              "type": "Button",
+              "properties": {
+                "Text": "\"🏠 Home Dashboard\"",
+                "Fill": "RGBA(107, 76, 126, 1)",
+                "Color": "RGBA(255, 255, 255, 1)",
+                "HoverFill": "RGBA(125, 90, 146, 1)",
+                "X": 0,
+                "Y": 70,
+                "Width": 247,
+                "Height": 50,
+                "Align": "Left",
+                "BorderRadius": 0
+              }
+            },
+            {
+              "name": "EmployeeMgmtItem",
+              "type": "Button",
+              "properties": {
+                "Text": "\"👤 Employee Mgmt\"",
+                "Fill": "RGBA(125, 90, 146, 1)",
+                "Color": "RGBA(255, 255, 255, 1)",
+                "BorderLeftColor": "RGBA(255, 184, 28, 1)",
+                "BorderLeftThickness": 4,
+                "X": 0,
+                "Y": 120,
+                "Width": 247,
+                "Height": 50,
+                "Align": "Left",
+                "BorderRadius": 0
+              }
+            },
+            {
+              "name": "AssetInventoryItem",
+              "type": "Button",
+              "properties": {
+                "Text": "\"📦 Asset Inventory\"",
+                "Fill": "RGBA(107, 76, 126, 1)",
+                "Color": "RGBA(255, 255, 255, 1)",
+                "HoverFill": "RGBA(125, 90, 146, 1)",
+                "X": 0,
+                "Y": 170,
+                "Width": 247,
+                "Height": 50,
+                "Align": "Left",
+                "BorderRadius": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbNavigation",
+          "type": "Label",
+          "properties": {
+            "Text": "\"Employees > Directory > Elena Rossi\"",
+            "FontSize": 14,
+            "Color": "RGBA(102, 102, 102, 1)",
+            "X": 280,
+            "Y": 20,
+            "Width": 400,
+            "Height": 30
+          }
+        },
+        {
+          "name": "EmployeeCard",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(249, 249, 249, 1)",
+            "X": 280,
+            "Y": 60,
+            "Width": 1100,
+            "Height": 250,
+            "BorderRadius": 8,
+            "BorderColor": "RGBA(224, 224, 224, 1)",
+            "BorderThickness": 1,
+            "Padding": "20,20,20,20"
+          },
+          "children": [
+            {
+              "name": "EmployeePhoto",
+              "type": "Image",
+              "properties": {
+                "Image": "\"\"",
+                "Width": 120,
+                "Height": 120,
+                "BorderRadius": 60,
+                "X": 20,
+                "Y": 20
+              }
+            },
+            {
+              "name": "EmployeeName",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Elena Rossi\"",
+                "FontSize": 28,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 160,
+                "Y": 30,
+                "Width": 400,
+                "Height": 40
+              }
+            },
+            {
+              "name": "EmployeeStatus",
+              "type": "Label",
+              "properties": {
+                "Text": "\"INTERNAL\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(107, 76, 126, 1)",
+                "Fill": "RGBA(240, 230, 246, 1)",
+                "BorderRadius": 4,
+                "Padding": "4,8,4,8",
+                "X": 600,
+                "Y": 35,
+                "Width": 80,
+                "Height": 24
+              }
+            },
+            {
+              "name": "JobTitle",
+              "type": "Label",
+              "properties": {
+                "Text": "\"SENIOR ENGINEERING LEAD • PHOENIX, AZ SITE\"",
+                "FontSize": 12,
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 160,
+                "Y": 65,
+                "Width": 500,
+                "Height": 30
+              }
+            },
+            {
+              "name": "EmailIcon",
+              "type": "Label",
+              "properties": {
+                "Text": "\"✉\"",
+                "FontSize": 16,
+                "X": 160,
+                "Y": 100,
+                "Width": 30,
+                "Height": 30
+              }
+            },
+            {
+              "name": "EmailLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"elena.rossi@asm.com\"",
+                "FontSize": 12,
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 190,
+                "Y": 103,
+                "Width": 300,
+                "Height": 24
+              }
+            },
+            {
+              "name": "LocationIcon",
+              "type": "Label",
+              "properties": {
+                "Text": "\"📍\"",
+                "FontSize": 16,
+                "X": 160,
+                "Y": 135,
+                "Width": 30,
+                "Height": 30
+              }
+            },
+            {
+              "name": "LocationLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Phoenix Tech Center (Bldg A)\"",
+                "FontSize": 12,
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 190,
+                "Y": 138,
+                "Width": 300,
+                "Height": 24
+              }
+            },
+            {
+              "name": "ManagerIcon",
+              "type": "Label",
+              "properties": {
+                "Text": "\"👤\"",
+                "FontSize": 16,
+                "X": 160,
+                "Y": 170,
+                "Width": 30,
+                "Height": 30
+              }
+            },
+            {
+              "name": "ManagerLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Manager: Marcus Veld\"",
+                "FontSize": 12,
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 190,
+                "Y": 173,
+                "Width": 300,
+                "Height": 24
+              }
+            },
+            {
+              "name": "USAssetsCard",
+              "type": "Container",
+              "properties": {
+                "Fill": "RGBA(255, 255, 255, 1)",
+                "BorderColor": "RGBA(224, 224, 224, 1)",
+                "BorderThickness": 1,
+                "BorderRadius": 4,
+                "X": 800,
+                "Y": 20,
+                "Width": 140,
+                "Height": 100,
+                "Padding": "16,16,16,16"
+              },
+              "children": [
+                {
+                  "name": "USAssetsLabel",
+                  "type": "Label",
+                  "properties": {
+                    "Text": "\"US ASSETS\"",
+                    "FontSize": 10,
+                    "FontWeight": "Bold",
+                    "Color": "RGBA(74, 111, 165, 1)",
+                    "X": 0,
+                    "Y": 0,
+                    "Width": 100,
+                    "Height": 20
+                  }
+                },
+                {
+                  "name": "USAssetsCount",
+                  "type": "Label",
+                  "properties": {
+                    "Text": "\"03\"",
+                    "FontSize": 32,
+                    "FontWeight": "Bold",
+                    "Color": "RGBA(45, 45, 45, 1)",
+                    "X": 0,
+                    "Y": 25,
+                    "Width": 100,
+                    "Height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "name": "OpenTicketsCard",
+              "type": "Container",
+              "properties": {
+                "Fill": "RGBA(255, 255, 255, 1)",
+                "BorderColor": "RGBA(224, 224, 224, 1)",
+                "BorderThickness": 1,
+                "BorderRadius": 4,
+                "X": 960,
+                "Y": 20,
+                "Width": 140,
+                "Height": 100,
+                "Padding": "16,16,16,16"
+              },
+              "children": [
+                {
+                  "name": "TicketsLabel",
+                  "type": "Label",
+                  "properties": {
+                    "Text": "\"OPEN TICKETS\"",
+                    "FontSize": 10,
+                    "FontWeight": "Bold",
+                    "Color": "RGBA(255, 107, 53, 1)",
+                    "X": 0,
+                    "Y": 0,
+                    "Width": 100,
+                    "Height": 20
+                  }
+                },
+                {
+                  "name": "TicketsCount",
+                  "type": "Label",
+                  "properties": {
+                    "Text": "\"01\"",
+                    "FontSize": 32,
+                    "FontWeight": "Bold",
+                    "Color": "RGBA(255, 107, 53, 1)",
+                    "X": 0,
+                    "Y": 25,
+                    "Width": 100,
+                    "Height": 50
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TabsContainer",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(255, 255, 255, 1)",
+            "X": 280,
+            "Y": 320,
+            "Width": 1100,
+            "Height": 60,
+            "BorderBottomColor": "RGBA(224, 224, 224, 1)",
+            "BorderBottomThickness": 1,
+            "Padding": "0,0,0,0"
+          },
+          "children": [
+            {
+              "name": "AssignedAssetsTab",
+              "type": "Button",
+              "properties": {
+                "Text": "\"Assigned Assets\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "BorderBottomColor": "RGBA(45, 45, 45, 1)",
+                "BorderBottomThickness": 3,
+                "X": 0,
+                "Y": 20,
+                "Width": 150,
+                "Height": 40
+              }
+            },
+            {
+              "name": "AssetHistoryTab",
+              "type": "Button",
+              "properties": {
+                "Text": "\"Asset History\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 160,
+                "Y": 20,
+                "Width": 130,
+                "Height": 40
+              }
+            },
+            {
+              "name": "SupportTicketsTab",
+              "type": "Button",
+              "properties": {
+                "Text": "\"Support Tickets\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 300,
+                "Y": 20,
+                "Width": 140,
+                "Height": 40
+              }
+            },
+            {
+              "name": "ApprovalsTab",
+              "type": "Button",
+              "properties": {
+                "Text": "\"Approvals\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 450,
+                "Y": 20,
+                "Width": 110,
+                "Height": 40
+              }
+            }
+          ]
+        },
+        {
+          "name": "AssetsHeaderLabel",
+          "type": "Label",
+          "properties": {
+            "Text": "\"Currently Assigned US Assets (3)\"",
+            "FontSize": 18,
+            "FontWeight": "Bold",
+            "Color": "RGBA(45, 45, 45, 1)",
+            "X": 280,
+            "Y": 390,
+            "Width": 400,
+            "Height": 40
+          }
+        },
+        {
+          "name": "LastAuditLabel",
+          "type": "Label",
+          "properties": {
+            "Text": "\"LAST US AUDIT: 12 DAYS AGO\"",
+            "FontSize": 11,
+            "FontWeight": "Bold",
+            "Color": "RGBA(74, 111, 165, 1)",
+            "X": 1000,
+            "Y": 395,
+            "Width": 300,
+            "Height": 30
+          }
+        },
+        {
+          "name": "VerifyAllBtn",
+          "type": "Button",
+          "properties": {
+            "Text": "\"Verify All\"",
+            "Fill": "Transparent",
+            "Color": "RGBA(74, 111, 165, 1)",
+            "X": 1300,
+            "Y": 390,
+            "Width": 80,
+            "Height": 30
+          }
+        },
+        {
+          "name": "AssetCard1",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(255, 255, 255, 1)",
+            "BorderColor": "RGBA(224, 224, 224, 1)",
+            "BorderThickness": 1,
+            "BorderRadius": 8,
+            "X": 280,
+            "Y": 450,
+            "Width": 310,
+            "Height": 350,
+            "Padding": "20,20,20,20"
+          },
+          "children": [
+            {
+              "name": "AssignedBadge1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"ASSIGNED\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(107, 76, 126, 1)",
+                "Fill": "RGBA(240, 230, 246, 1)",
+                "BorderRadius": 4,
+                "Padding": "4,8,4,8",
+                "X": 0,
+                "Y": 0,
+                "Width": 80,
+                "Height": 24
+              }
+            },
+            {
+              "name": "MoreMenu1",
+              "type": "Button",
+              "properties": {
+                "Text": "\"⋮\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(153, 153, 153, 1)",
+                "X": 270,
+                "Y": 0,
+                "Width": 30,
+                "Height": 30
+              }
+            },
+            {
+              "name": "AssetIcon1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"💻\"",
+                "FontSize": 32,
+                "X": 0,
+                "Y": 30,
+                "Width": 50,
+                "Height": 50
+              }
+            },
+            {
+              "name": "AssetName1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"MacBook Pro M3 Max\"",
+                "FontSize": 16,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 90,
+                "Width": 270,
+                "Height": 30
+              }
+            },
+            {
+              "name": "AssetSN1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"SN: ASM-LAP-92831-US\"",
+                "FontSize": 11,
+                "Color": "RGBA(153, 153, 153, 1)",
+                "X": 0,
+                "Y": 120,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "AssignedDateLabel1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"ASSIGNED DATE\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 0,
+                "Y": 150,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "AssignedDate1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Jan 12, 2024\"",
+                "FontSize": 14,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 170,
+                "Width": 270,
+                "Height": 25
+              }
+            },
+            {
+              "name": "ConditionLabel1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"CONDITION\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 0,
+                "Y": 200,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "Condition1",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Excellent\"",
+                "FontSize": 14,
+                "FontWeight": "Bold",
+                "Color": "RGBA(0, 208, 132, 1)",
+                "X": 0,
+                "Y": 220,
+                "Width": 270,
+                "Height": 25
+              }
+            },
+            {
+              "name": "ViewDetailsBtn1",
+              "type": "Button",
+              "properties": {
+                "Text": "\"View Details\"",
+                "Fill": "RGBA(245, 245, 245, 1)",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 290,
+                "Width": 270,
+                "Height": 40,
+                "BorderRadius": 4
+              }
+            }
+          ]
+        },
+        {
+          "name": "AssetCard2",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(255, 255, 255, 1)",
+            "BorderColor": "RGBA(224, 224, 224, 1)",
+            "BorderThickness": 1,
+            "BorderRadius": 8,
+            "X": 610,
+            "Y": 450,
+            "Width": 310,
+            "Height": 350,
+            "Padding": "20,20,20,20"
+          },
+          "children": [
+            {
+              "name": "AssignedBadge2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"ASSIGNED\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(107, 76, 126, 1)",
+                "Fill": "RGBA(240, 230, 246, 1)",
+                "BorderRadius": 4,
+                "Padding": "4,8,4,8",
+                "X": 0,
+                "Y": 0,
+                "Width": 80,
+                "Height": 24
+              }
+            },
+            {
+              "name": "MoreMenu2",
+              "type": "Button",
+              "properties": {
+                "Text": "\"⋮\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(153, 153, 153, 1)",
+                "X": 270,
+                "Y": 0,
+                "Width": 30,
+                "Height": 30
+              }
+            },
+            {
+              "name": "AssetIcon2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"📱\"",
+                "FontSize": 32,
+                "X": 0,
+                "Y": 30,
+                "Width": 50,
+                "Height": 50
+              }
+            },
+            {
+              "name": "AssetName2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"iPhone 15 Pro\"",
+                "FontSize": 16,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 90,
+                "Width": 270,
+                "Height": 30
+              }
+            },
+            {
+              "name": "AssetSN2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"SN: ASM-MOB-44122-US\"",
+                "FontSize": 11,
+                "Color": "RGBA(153, 153, 153, 1)",
+                "X": 0,
+                "Y": 120,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "AssignedDateLabel2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"ASSIGNED DATE\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 0,
+                "Y": 150,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "AssignedDate2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Feb 05, 2024\"",
+                "FontSize": 14,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 170,
+                "Width": 270,
+                "Height": 25
+              }
+            },
+            {
+              "name": "ConditionLabel2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"CONDITION\"",
+                "FontSize": 10,
+                "FontWeight": "Bold",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "X": 0,
+                "Y": 200,
+                "Width": 270,
+                "Height": 20
+              }
+            },
+            {
+              "name": "Condition2",
+              "type": "Label",
+              "properties": {
+                "Text": "\"New\"",
+                "FontSize": 14,
+                "FontWeight": "Bold",
+                "Color": "RGBA(0, 208, 132, 1)",
+                "X": 0,
+                "Y": 220,
+                "Width": 270,
+                "Height": 25
+              }
+            },
+            {
+              "name": "ViewDetailsBtn2",
+              "type": "Button",
+              "properties": {
+                "Text": "\"View Details\"",
+                "Fill": "RGBA(245, 245, 245, 1)",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 290,
+                "Width": 270,
+                "Height": 40,
+                "BorderRadius": 4
+              }
+            }
+          ]
+        },
+        {
+          "name": "AssetCard3",
+          "type": "Container",
+          "properties": {
+            "Fill": "RGBA(255, 255, 255, 1)",
+            "BorderColor": "RGBA(224, 224, 224, 1)",
+            "BorderThickness": 1,
+            "BorderStyle": "Dashed",
+            "BorderRadius": 8,
+            "X": 940,
+            "Y": 450,
+            "Width": 310,
+            "Height": 350,
+            "Padding": "20,20,20,20"
+          },
+          "children": [
+            {
+              "name": "AddAssetBtn",
+              "type": "Button",
+              "properties": {
+                "Text": "\"+\"",
+                "Fill": "Transparent",
+                "Color": "RGBA(74, 111, 165, 1)",
+                "FontSize": 48,
+                "X": 125,
+                "Y": 120,
+                "Width": 60,
+                "Height": 60
+              }
+            },
+            {
+              "name": "AssignNewAssetLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"Assign New Asset\"",
+                "FontSize": 16,
+                "FontWeight": "Bold",
+                "Color": "RGBA(45, 45, 45, 1)",
+                "X": 0,
+                "Y": 200,
+                "Width": 270,
+                "Height": 30
+              }
+            },
+            {
+              "name": "AssetTypeLabel",
+              "type": "Label",
+              "properties": {
+                "Text": "\"PERIPHERAL OR MOBILE DEVICE\"",
+                "FontSize": 11,
+                "Color": "RGBA(153, 153, 153, 1)",
+                "X": 0,
+                "Y": 235,
+                "Width": 270,
+                "Height": 30
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dataSources": [
+    {
+      "name": "Employees",
+      "type": "SharePoint",
+      "config": {
+        "siteUrl": "{SharePoint Site URL}",
+        "listName": "Employees"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "Integer"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        },
+        {
+          "name": "Email",
+          "type": "Text"
+        },
+        {
+          "name": "Location",
+          "type": "Text"
+        },
+        {
+          "name": "Manager",
+          "type": "Text"
+        },
+        {
+          "name": "JobTitle",
+          "type": "Text"
+        },
+        {
+          "name": "EmploymentStatus",
+          "type": "Choice"
+        },
+        {
+          "name": "Photo",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "type": "SharePoint",
+      "config": {
+        "siteUrl": "{SharePoint Site URL}",
+        "listName": "Assets"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "Integer"
+        },
+        {
+          "name": "Name",
+          "type": "Text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "Text"
+        },
+        {
+          "name": "Type",
+          "type": "Choice"
+        },
+        {
+          "name": "Condition",
+          "type": "Choice"
+        },
+        {
+          "name": "AssignedDate",
+          "type": "Date"
+        },
+        {
+          "name": "EmployeeID",
+          "type": "Integer"
+        },
+        {
+          "name": "Status",
+          "type": "Choice"
+        }
+      ]
+    },
+    {
+      "name": "SupportTickets",
+      "type": "SharePoint",
+      "config": {
+        "siteUrl": "{SharePoint Site URL}",
+        "listName": "Support Tickets"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "Integer"
+        },
+        {
+          "name": "Title",
+          "type": "Text"
+        },
+        {
+          "name": "Status",
+          "type": "Choice"
+        },
+        {
+          "name": "EmployeeID",
+          "type": "Integer"
+        },
+        {
+          "name": "AssetID",
+          "type": "Integer"
+        },
+        {
+          "name": "CreatedDate",
+          "type": "DateTime"
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "primaryColor": "#6B4C7E",
+    "secondaryColor": "#4A6FA5",
+    "accentColor": "#FF6B35",
+    "successColor": "#00D084",
+    "textDark": "#2D2D2D",
+    "textLight": "#999999",
+    "backgroundColor": "#FFFFFF",
+    "borderColor": "#E0E0E0"
+  },
+  "globalVariables": [
+    {
+      "name": "CurrentEmployee",
+      "type": "Record",
+      "defaultValue": "Blank()"
+    },
+    {
+      "name": "SelectedAsset",
+      "type": "Record",
+      "defaultValue": "Blank()"
+    },
+    {
+      "name": "CurrentTab",
+      "type": "Text",
+      "defaultValue": "\"AssignedAssets\""
+    }
+  ]
+}
