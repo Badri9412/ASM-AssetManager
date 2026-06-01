@@ -1,0 +1,770 @@
+{
+  "Name": "ASM Asset Manager",
+  "Version": "1.0.0",
+  "Type": "Canvas App",
+  "Description": "Asset management system for tracking employee assets, inventory, and support tickets",
+  "Screens": [
+    {
+      "Name": "HomeScreen",
+      "DisplayName": "Home Dashboard",
+      "Elements": [
+        {
+          "Name": "HeaderContainer",
+          "Type": "Container",
+          "BackColor": "#FFFFFF",
+          "Properties": {
+            "X": 0,
+            "Y": 0,
+            "Width": "Parent.Width",
+            "Height": 80,
+            "PaddingLeft": 20,
+            "PaddingRight": 20
+          },
+          "Children": [
+            {
+              "Name": "LogoText",
+              "Type": "Label",
+              "Text": "A",
+              "FontSize": 24,
+              "FontWeight": "Bold",
+              "Color": "#FFFFFF",
+              "BackColor": "#6B4C7E",
+              "BorderRadius": 8,
+              "Width": 50,
+              "Height": 50,
+              "Align": "Center",
+              "VerticalAlign": "Center"
+            },
+            {
+              "Name": "AppTitle",
+              "Type": "Label",
+              "Text": "ASM Asset Manager",
+              "FontSize": 20,
+              "FontWeight": "Bold",
+              "Color": "#2D2D2D",
+              "X": 70,
+              "Y": 15
+            },
+            {
+              "Name": "EditProfileBtn",
+              "Type": "Button",
+              "Text": "✏ Edit Profile",
+              "BackColor": "#FFFFFF",
+              "Color": "#2D2D2D",
+              "BorderColor": "#E0E0E0",
+              "X": "Parent.Width - 280",
+              "Y": 18,
+              "Width": 120,
+              "Height": 44
+            },
+            {
+              "Name": "AssignAssetBtn",
+              "Type": "Button",
+              "Text": "+ Assign Asset",
+              "BackColor": "#6B4C7E",
+              "Color": "#FFFFFF",
+              "X": "Parent.Width - 150",
+              "Y": 18,
+              "Width": 130,
+              "Height": 44,
+              "BorderRadius": 4
+            },
+            {
+              "Name": "ProfilePic",
+              "Type": "Image",
+              "Source": "User avatar placeholder",
+              "Width": 50,
+              "Height": 50,
+              "BorderRadius": 25,
+              "X": "Parent.Width - 80",
+              "Y": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "EmployeeDirectoryScreen",
+      "DisplayName": "Employee Directory",
+      "Elements": [
+        {
+          "Name": "SideNavigation",
+          "Type": "Container",
+          "BackColor": "#6B4C7E",
+          "Width": 247,
+          "Height": "Parent.Height",
+          "Properties": {
+            "Padding": 0
+          },
+          "Children": [
+            {
+              "Name": "MainMenuLabel",
+              "Type": "Label",
+              "Text": "MAIN MENU",
+              "FontSize": 11,
+              "Color": "#A89BB0",
+              "FontWeight": "Bold",
+              "Y": 20,
+              "X": 20
+            },
+            {
+              "Name": "HomeDashboardItem",
+              "Type": "Button",
+              "Text": "🏠 Home Dashboard",
+              "BackColor": "#6B4C7E",
+              "Color": "#FFFFFF",
+              "X": 0,
+              "Y": 70,
+              "Width": "Parent.Width",
+              "Height": 50,
+              "Align": "Left",
+              "PaddingLeft": 20,
+              "HoverFill": "#7D5A92"
+            },
+            {
+              "Name": "EmployeeMgmtItem",
+              "Type": "Button",
+              "Text": "👤 Employee Mgmt",
+              "BackColor": "#7D5A92",
+              "Color": "#FFFFFF",
+              "X": 0,
+              "Y": 120,
+              "Width": "Parent.Width",
+              "Height": 50,
+              "Align": "Left",
+              "PaddingLeft": 20,
+              "BorderLeftColor": "#FFB81C",
+              "BorderLeftThickness": 4,
+              "Selected": true
+            },
+            {
+              "Name": "AssetInventoryItem",
+              "Type": "Button",
+              "Text": "📦 Asset Inventory",
+              "BackColor": "#6B4C7E",
+              "Color": "#FFFFFF",
+              "X": 0,
+              "Y": 170,
+              "Width": "Parent.Width",
+              "Height": 50,
+              "Align": "Left",
+              "PaddingLeft": 20,
+              "HoverFill": "#7D5A92"
+            }
+          ]
+        },
+        {
+          "Name": "BreadcrumbNavigation",
+          "Type": "Label",
+          "Text": "Employees > Directory > Elena Rossi",
+          "FontSize": 14,
+          "Color": "#666666",
+          "X": 280,
+          "Y": 20
+        },
+        {
+          "Name": "EmployeeCard",
+          "Type": "Container",
+          "BackColor": "#F9F9F9",
+          "X": 280,
+          "Y": 60,
+          "Width": "Parent.Width - 300",
+          "Height": 250,
+          "BorderRadius": 8,
+          "DropShadow": 0.1,
+          "Children": [
+            {
+              "Name": "EmployeePhoto",
+              "Type": "Image",
+              "Source": "Elena Rossi photo placeholder",
+              "Width": 120,
+              "Height": 120,
+              "BorderRadius": 60,
+              "X": 20,
+              "Y": 20
+            },
+            {
+              "Name": "EmployeeName",
+              "Type": "Label",
+              "Text": "Elena Rossi",
+              "FontSize": 28,
+              "FontWeight": "Bold",
+              "Color": "#2D2D2D",
+              "X": 160,
+              "Y": 30
+            },
+            {
+              "Name": "EmployeeStatus",
+              "Type": "Label",
+              "Text": "INTERNAL",
+              "FontSize": 10,
+              "Color": "#6B4C7E",
+              "BackColor": "#F0E6F6",
+              "BorderRadius": 4,
+              "Padding": "4px 8px",
+              "X": 600,
+              "Y": 35
+            },
+            {
+              "Name": "JobTitle",
+              "Type": "Label",
+              "Text": "SENIOR ENGINEERING LEAD • PHOENIX, AZ SITE",
+              "FontSize": 12,
+              "Color": "#4A6FA5",
+              "X": 160,
+              "Y": 65
+            },
+            {
+              "Name": "EmailIcon",
+              "Type": "Label",
+              "Text": "✉",
+              "FontSize": 16,
+              "X": 160,
+              "Y": 100
+            },
+            {
+              "Name": "EmailLabel",
+              "Type": "Label",
+              "Text": "elena.rossi@asm.com",
+              "FontSize": 12,
+              "Color": "#4A6FA5",
+              "X": 190,
+              "Y": 103
+            },
+            {
+              "Name": "LocationIcon",
+              "Type": "Label",
+              "Text": "📍",
+              "FontSize": 16,
+              "X": 160,
+              "Y": 135
+            },
+            {
+              "Name": "LocationLabel",
+              "Type": "Label",
+              "Text": "Phoenix Tech Center (Bldg A)",
+              "FontSize": 12,
+              "Color": "#4A6FA5",
+              "X": 190,
+              "Y": 138
+            },
+            {
+              "Name": "ManagerIcon",
+              "Type": "Label",
+              "Text": "👤",
+              "FontSize": 16,
+              "X": 160,
+              "Y": 170
+            },
+            {
+              "Name": "ManagerLabel",
+              "Type": "Label",
+              "Text": "Manager: Marcus Veld",
+              "FontSize": 12,
+              "Color": "#4A6FA5",
+              "X": 190,
+              "Y": 173
+            },
+            {
+              "Name": "USAssetsCard",
+              "Type": "Container",
+              "BackColor": "#FFFFFF",
+              "BorderColor": "#E0E0E0",
+              "BorderThickness": 1,
+              "BorderRadius": 4,
+              "X": 800,
+              "Y": 20,
+              "Width": 140,
+              "Height": 100,
+              "Padding": 16,
+              "Children": [
+                {
+                  "Name": "USAssetsLabel",
+                  "Type": "Label",
+                  "Text": "US ASSETS",
+                  "FontSize": 10,
+                  "Color": "#4A6FA5",
+                  "FontWeight": "Bold"
+                },
+                {
+                  "Name": "USAssetsCount",
+                  "Type": "Label",
+                  "Text": "03",
+                  "FontSize": 32,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "Y": 25
+                }
+              ]
+            },
+            {
+              "Name": "OpenTicketsCard",
+              "Type": "Container",
+              "BackColor": "#FFFFFF",
+              "BorderColor": "#E0E0E0",
+              "BorderThickness": 1,
+              "BorderRadius": 4,
+              "X": 960,
+              "Y": 20,
+              "Width": 140,
+              "Height": 100,
+              "Padding": 16,
+              "Children": [
+                {
+                  "Name": "TicketsLabel",
+                  "Type": "Label",
+                  "Text": "OPEN TICKETS",
+                  "FontSize": 10,
+                  "Color": "#FF6B35",
+                  "FontWeight": "Bold"
+                },
+                {
+                  "Name": "TicketsCount",
+                  "Type": "Label",
+                  "Text": "01",
+                  "FontSize": 32,
+                  "FontWeight": "Bold",
+                  "Color": "#FF6B35",
+                  "Y": 25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "TabsContainer",
+          "Type": "Container",
+          "BackColor": "#FFFFFF",
+          "X": 280,
+          "Y": 320,
+          "Width": "Parent.Width - 300",
+          "Height": 60,
+          "BorderBottomColor": "#E0E0E0",
+          "BorderBottomThickness": 1,
+          "Children": [
+            {
+              "Name": "AssignedAssetsTab",
+              "Type": "Button",
+              "Text": "Assigned Assets",
+              "BackColor": "Transparent",
+              "Color": "#2D2D2D",
+              "BorderBottomColor": "#2D2D2D",
+              "BorderBottomThickness": 3,
+              "X": 0,
+              "Y": 20,
+              "Width": 150,
+              "Height": 40,
+              "Selected": true
+            },
+            {
+              "Name": "AssetHistoryTab",
+              "Type": "Button",
+              "Text": "Asset History",
+              "BackColor": "Transparent",
+              "Color": "#4A6FA5",
+              "X": 160,
+              "Y": 20,
+              "Width": 130,
+              "Height": 40
+            },
+            {
+              "Name": "SupportTicketsTab",
+              "Type": "Button",
+              "Text": "Support Tickets",
+              "BackColor": "Transparent",
+              "Color": "#4A6FA5",
+              "X": 300,
+              "Y": 20,
+              "Width": 140,
+              "Height": 40
+            },
+            {
+              "Name": "ApprovalsTab",
+              "Type": "Button",
+              "Text": "Approvals",
+              "BackColor": "Transparent",
+              "Color": "#4A6FA5",
+              "X": 450,
+              "Y": 20,
+              "Width": 110,
+              "Height": 40
+            }
+          ]
+        },
+        {
+          "Name": "AssetsContentArea",
+          "Type": "Container",
+          "BackColor": "#FFFFFF",
+          "X": 280,
+          "Y": 380,
+          "Width": "Parent.Width - 300",
+          "Height": "Parent.Height - 420",
+          "Children": [
+            {
+              "Name": "AssetsHeaderLabel",
+              "Type": "Label",
+              "Text": "Currently Assigned US Assets (3)",
+              "FontSize": 18,
+              "FontWeight": "Bold",
+              "Color": "#2D2D2D",
+              "X": 20,
+              "Y": 20
+            },
+            {
+              "Name": "LastAuditLabel",
+              "Type": "Label",
+              "Text": "LAST US AUDIT: 12 DAYS AGO",
+              "FontSize": 11,
+              "Color": "#4A6FA5",
+              "FontWeight": "Bold",
+              "X": "Parent.Width - 300",
+              "Y": 25
+            },
+            {
+              "Name": "VerifyAllBtn",
+              "Type": "Button",
+              "Text": "Verify All",
+              "BackColor": "Transparent",
+              "Color": "#4A6FA5",
+              "X": "Parent.Width - 100",
+              "Y": 20,
+              "Width": 80,
+              "Height": 30
+            },
+            {
+              "Name": "AssetCard1",
+              "Type": "Container",
+              "BackColor": "#FFFFFF",
+              "BorderColor": "#E0E0E0",
+              "BorderThickness": 1,
+              "BorderRadius": 8,
+              "X": 20,
+              "Y": 70,
+              "Width": 280,
+              "Height": 350,
+              "Padding": 20,
+              "Children": [
+                {
+                  "Name": "AssignedBadge1",
+                  "Type": "Label",
+                  "Text": "ASSIGNED",
+                  "FontSize": 10,
+                  "Color": "#6B4C7E",
+                  "BackColor": "#F0E6F6",
+                  "BorderRadius": 4,
+                  "Padding": "4px 8px"
+                },
+                {
+                  "Name": "MoreMenu1",
+                  "Type": "Button",
+                  "Text": "⋮",
+                  "BackColor": "Transparent",
+                  "Color": "#999999",
+                  "X": "Parent.Width - 30",
+                  "Y": 0,
+                  "Width": 30,
+                  "Height": 30
+                },
+                {
+                  "Name": "AssetIcon1",
+                  "Type": "Label",
+                  "Text": "💻",
+                  "FontSize": 32,
+                  "X": 0,
+                  "Y": 30
+                },
+                {
+                  "Name": "AssetName1",
+                  "Type": "Label",
+                  "Text": "MacBook Pro M3 Max",
+                  "FontSize": 16,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": 70
+                },
+                {
+                  "Name": "AssetSN1",
+                  "Type": "Label",
+                  "Text": "SN: ASM-LAP-92831-US",
+                  "FontSize": 11,
+                  "Color": "#999999",
+                  "X": 0,
+                  "Y": 95
+                },
+                {
+                  "Name": "AssignedDateLabel1",
+                  "Type": "Label",
+                  "Text": "ASSIGNED DATE",
+                  "FontSize": 10,
+                  "Color": "#4A6FA5",
+                  "FontWeight": "Bold",
+                  "X": 0,
+                  "Y": 140
+                },
+                {
+                  "Name": "AssignedDate1",
+                  "Type": "Label",
+                  "Text": "Jan 12, 2024",
+                  "FontSize": 14,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": 158
+                },
+                {
+                  "Name": "ConditionLabel1",
+                  "Type": "Label",
+                  "Text": "CONDITION",
+                  "FontSize": 10,
+                  "Color": "#4A6FA5",
+                  "FontWeight": "Bold",
+                  "X": 0,
+                  "Y": 190
+                },
+                {
+                  "Name": "Condition1",
+                  "Type": "Label",
+                  "Text": "Excellent",
+                  "FontSize": 14,
+                  "FontWeight": "Bold",
+                  "Color": "#00D084",
+                  "X": 0,
+                  "Y": 208
+                },
+                {
+                  "Name": "ViewDetailsBtn1",
+                  "Type": "Button",
+                  "Text": "View Details",
+                  "BackColor": "#F5F5F5",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": "Parent.Height - 50",
+                  "Width": "Parent.Width - 40",
+                  "Height": 40,
+                  "BorderRadius": 4
+                }
+              ]
+            },
+            {
+              "Name": "AssetCard2",
+              "Type": "Container",
+              "BackColor": "#FFFFFF",
+              "BorderColor": "#E0E0E0",
+              "BorderThickness": 1,
+              "BorderRadius": 8,
+              "X": 320,
+              "Y": 70,
+              "Width": 280,
+              "Height": 350,
+              "Padding": 20,
+              "Children": [
+                {
+                  "Name": "AssignedBadge2",
+                  "Type": "Label",
+                  "Text": "ASSIGNED",
+                  "FontSize": 10,
+                  "Color": "#6B4C7E",
+                  "BackColor": "#F0E6F6",
+                  "BorderRadius": 4,
+                  "Padding": "4px 8px"
+                },
+                {
+                  "Name": "MoreMenu2",
+                  "Type": "Button",
+                  "Text": "⋮",
+                  "BackColor": "Transparent",
+                  "Color": "#999999",
+                  "X": "Parent.Width - 30",
+                  "Y": 0,
+                  "Width": 30,
+                  "Height": 30
+                },
+                {
+                  "Name": "AssetIcon2",
+                  "Type": "Label",
+                  "Text": "📱",
+                  "FontSize": 32,
+                  "X": 0,
+                  "Y": 30
+                },
+                {
+                  "Name": "AssetName2",
+                  "Type": "Label",
+                  "Text": "iPhone 15 Pro",
+                  "FontSize": 16,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": 70
+                },
+                {
+                  "Name": "AssetSN2",
+                  "Type": "Label",
+                  "Text": "SN: ASM-MOB-44122-US",
+                  "FontSize": 11,
+                  "Color": "#999999",
+                  "X": 0,
+                  "Y": 95
+                },
+                {
+                  "Name": "AssignedDateLabel2",
+                  "Type": "Label",
+                  "Text": "ASSIGNED DATE",
+                  "FontSize": 10,
+                  "Color": "#4A6FA5",
+                  "FontWeight": "Bold",
+                  "X": 0,
+                  "Y": 140
+                },
+                {
+                  "Name": "AssignedDate2",
+                  "Type": "Label",
+                  "Text": "Feb 05, 2024",
+                  "FontSize": 14,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": 158
+                },
+                {
+                  "Name": "ConditionLabel2",
+                  "Type": "Label",
+                  "Text": "CONDITION",
+                  "FontSize": 10,
+                  "Color": "#4A6FA5",
+                  "FontWeight": "Bold",
+                  "X": 0,
+                  "Y": 190
+                },
+                {
+                  "Name": "Condition2",
+                  "Type": "Label",
+                  "Text": "New",
+                  "FontSize": 14,
+                  "FontWeight": "Bold",
+                  "Color": "#00D084",
+                  "X": 0,
+                  "Y": 208
+                },
+                {
+                  "Name": "ViewDetailsBtn2",
+                  "Type": "Button",
+                  "Text": "View Details",
+                  "BackColor": "#F5F5F5",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": "Parent.Height - 50",
+                  "Width": "Parent.Width - 40",
+                  "Height": 40,
+                  "BorderRadius": 4
+                }
+              ]
+            },
+            {
+              "Name": "AssetCard3",
+              "Type": "Container",
+              "BackColor": "#FFFFFF",
+              "BorderColor": "#E0E0E0",
+              "BorderThickness": 1,
+              "BorderStyle": "Dashed",
+              "X": 620,
+              "Y": 70,
+              "Width": 280,
+              "Height": 350,
+              "Padding": 20,
+              "Children": [
+                {
+                  "Name": "AddAssetBtn",
+                  "Type": "Button",
+                  "Text": "+",
+                  "BackColor": "Transparent",
+                  "Color": "#4A6FA5",
+                  "FontSize": 48,
+                  "X": "Parent.Width / 2 - 30",
+                  "Y": 150,
+                  "Width": 60,
+                  "Height": 60
+                },
+                {
+                  "Name": "AssignNewAssetLabel",
+                  "Type": "Label",
+                  "Text": "Assign New Asset",
+                  "FontSize": 16,
+                  "FontWeight": "Bold",
+                  "Color": "#2D2D2D",
+                  "X": 0,
+                  "Y": 220
+                },
+                {
+                  "Name": "AssetTypeLabel",
+                  "Type": "Label",
+                  "Text": "PERIPHERAL OR MOBILE DEVICE",
+                  "FontSize": 11,
+                  "Color": "#999999",
+                  "X": 0,
+                  "Y": 245
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Theme": {
+    "PrimaryColor": "#6B4C7E",
+    "SecondaryColor": "#4A6FA5",
+    "AccentColor": "#FF6B35",
+    "SuccessColor": "#00D084",
+    "TextDark": "#2D2D2D",
+    "TextLight": "#999999",
+    "BackgroundColor": "#FFFFFF",
+    "BorderColor": "#E0E0E0"
+  },
+  "DataSources": [
+    {
+      "Name": "Employees",
+      "Type": "SharePoint",
+      "Table": "Employees",
+      "Fields": [
+        "ID",
+        "Name",
+        "Email",
+        "Location",
+        "Manager",
+        "JobTitle",
+        "EmploymentStatus",
+        "Photo"
+      ]
+    },
+    {
+      "Name": "Assets",
+      "Type": "SharePoint",
+      "Table": "Assets",
+      "Fields": [
+        "ID",
+        "Name",
+        "SerialNumber",
+        "Type",
+        "Condition",
+        "AssignedDate",
+        "EmployeeID",
+        "Status"
+      ]
+    },
+    {
+      "Name": "SupportTickets",
+      "Type": "SharePoint",
+      "Table": "Support Tickets",
+      "Fields": [
+        "ID",
+        "Title",
+        "Status",
+        "EmployeeID",
+        "AssetID",
+        "CreatedDate"
+      ]
+    }
+  ]
+}
